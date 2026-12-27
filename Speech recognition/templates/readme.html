@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Speech recognition</title>
+        <link rel="icon" href="/static/images/logo.png" type="image/x-icon">
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="static/assets/img/favicon.png" rel="icon">
+  <link href="static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href=https://fontawesome.com/icons/globe?f=classic&s=regular&an=beat">
+<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Roboto:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="static/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="static/assets/css/style.css" rel="stylesheet">
+
+
+</head>
+
+</head>
+<body style="background: white;">
+
+<header id="header" class="fixed-top " style="background: linear-gradient(0deg, rgba(17,27,62,1) 0%, rgba(35,47,51,1) 100%);">
+    <div class="container d-flex align-items-center justify-content-between">
+      <h1 class="logo"><a href="index.html">S2TC</a></h1>
+      <!-- Uncomment below if you prefer to use an image logo -->
+      <!-- <a href="index.html" class="logo"><img src="static/assets/img/logo.png" alt="" class="img-fluid"></a>-->
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto" href="{{ url_for('index') }}">Home</a></li>
+          <li class="dropdown"><a href="#"><span>Login/Sign up</span> <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="{{ url_for('login') }}">Login</a></li>
+              <li><a href="{{ url_for('register') }}">Sign up</a></li>
+            </ul>
+          </li>
+
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav><!-- .navbar -->
+
+    </div>
+  </header><!-- End Header -->
+<center>
+
+
+    <br>
+    <div class="readme1">
+        <h1>Introduction</h1>
+        <p>Speech recognition, also known as automatic speech recognition (ASR), is the technology that allows machines to convert spoken language into text.
+            It has a wide range of applications, from virtual assistants like Siri and Google Assistant to transcription services and more.
+            To implement speech recognition in Python, you can use various libraries and models.
+            One popular library is the SpeechRecognition library, which provides easy access to various ASR engines, including Google Web Speech API.</p>
+
+        <h1>Requirements</h1>
+        <ul>
+            <li>SpeechRecognition Library: The SpeechRecognition library is a popular choice for integrating speech recognition capabilities into your applications.</li><br>
+             <li>recognize_google Function: The recognize_google function is a part of the SpeechRecognition library.
+                 It is used to perform speech recognition using Google's Web Speech API.
+                 Google's API is cloud-based, and it leverages powerful models to transcribe audio into text.</li><br><br>
+
+                    <ul>
+
+                        <li>audio: This parameter should be an audio file or audio data that contains the spoken words you want to transcribe.</li><br>
+                        <li>language_code: You need to specify the language of the spoken content in the audio. For example, for English,
+                            you would use "en-US" or "kn-IN" as the language code. Google's API supports various languages and dialects.</li><br>
+                    </ul>
+
+
+             </li><br>
+             <li>Requirements for Using 'recognize_google':Internet Connection and Speech recognition library</li><br>
+             <li>Audio Input: You can provide audio input in various formats, such as WAV, FLAC, or even audio data in memory.
+                 Ensure that your audio data is compatible with the SpeechRecognition library and the recognize_google function.</li><br>
+        </ul>
+
+        <h1>Instractions:</h1>
+
+        <li>First user need to <a href="{{ url_for('register') }}">Sign up</a>.</li><br>
+        <li>Next user need to <a href="{{ url_for('login') }}">Login</a> by giving the username and password.</li><br>
+        <li>After login user will redirected to Main page, where user can see two options.
+                <ol><br>
+            <li>Realtime Speech recognizer</li><br>
+             <li>Audio File to text Converter</li><br>
+                </ol></li>
+
+        <li>Here user can choose either option to Recognize speech.</li><br>
+        <li>From that user have option for logout.</li><br>
+        <li>Once user logout, again user has to login to go to the Main page.</li><br>
+        <li>This will provide the Security to the Speech to Text Converter.</li>
+        <br><br><br><br>
+        <h1>References:</h1>
+        <i> To create this website we sought assistance from a variety of resources.</i><br><br>
+
+        <li>Speech recognition features: <a href="https://www.geeksforgeeks.org/speech-recognition-in-python-using-google-speech-api/">Geeks for Geeks</a></li>
+        <li>For background colors: <a href="https://cssgradient.io/">CssGradient</a></li>
+<br><br><br>
+        <p>If any queries regarding above website please Contact us </p>
+         <p>Phone:+91 666-666-6666 </p>
+        <p>Email:Chai@gmail.com </p>
+    </div>
+
+</center>
+
+<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="static/assets/vendor/aos/aos.js"></script>
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="static/assets/vendor/php-email-form/validate.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="static/assets/js/main.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audio File Speech Recognition</title>
+ <link rel="icon" href="/static/images/logo.png" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="static/assets/img/favicon.png" rel="icon">
+  <link href="static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Roboto:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="static/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="static/assets/css/style.css" rel="stylesheet">
+</head>
+<body style="background: white;">
+
+ <header id="header" class="fixed-top" style="background: linear-gradient(0deg, rgba(17,27,62,1) 0%, rgba(35,47,51,1) 100%);">
+    <div class="container d-flex align-items-center justify-content-between">
+      <h1 class="logo"><a href="index.html">S2TC</a></h1>
+      <!-- Uncomment below if you prefer to use an image logo -->
+      <!-- <a href="index.html" class="logo"><img src="static/assets/img/logo.png" alt="" class="img-fluid"></a>-->
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto" href="{{ url_for('mainpage') }}">Back</a></li>
+             <li><a class="nav-link scrollto" href="{{ url_for('logout') }}">Logout</a></li>
+
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav><!-- .navbar -->
+
+    </div>
+  </header><!-- End Header -->
+
+
+<div class="container1">
+
+
+        <form action="/recognize" method="POST" enctype="multipart/form-data" class="grid-container">
+            <div class="column-1">
+                    <center>
+                        <p>Upload an audio file for speech recognition:</p>
+                            <input type="hidden" name="input_type" value="audio_file">
+                            <label for="language" class="label" style="color:black;">Select Language:</label>
+                            <select class="select" name="language" id="language">
+                                <option value="en-US">English</option>
+                                <option value="kn-IN">Kannada</option>
+                            </select><br><br><br><br>
+                            <div id="audio_file_input">
+                                <label for="fileInput" class="custom-file-upload label">Choose File</label>
+                                <input type="file" id="fileInput" name="audio_file" onchange="displayFileName(this)" accept=".wav">
+                                <br><br><br>
+                                <p id="selectedFileName"></p>
+                            </div><br><br>
+
+
+                        <button type="submit" class="button1">Start Recognition</button>
+                        <br><br>
+                        <img id="micIcon" src="static/images/voice.png" alt="Microphone Icon" style="display: none; animation: bounce 2s infinite; width:100px; height:100px;">
+                            <br><br>
+                             <audio id="audioPlayer" controls>
+                                        Your browser does not support the audio element.
+                                    </audio>
+
+                    </center>
+        </div>
+
+            <div class="column-2">
+                <p class="label" style="color:black;">Recognized text:</p>
+
+
+                    <textarea id="output" class="box" readonly></textarea>
+                        <div>
+                            <button type="button" onclick="copyText()" class="button1">Copy Text</button>
+                            <button type="button" onclick="clearTextarea()" class="button1">Clear</button>
+                        </div>
+            </div>
+
+        </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function () {
+
+
+
+ // Function to toggle the visibility of the "Play Audio" button and audio tag
+    function toggleAudioPlayerVisibility() {
+        var selectedInputType = $("#input_type").val();
+        var audioPlayer = $("#audioPlayer");
+        var playButton = $("#playButton");
+
+        if (selectedInputType === "real_time") {
+            audioPlayer.hide();
+            playButton.hide();
+        } else {
+            audioPlayer.show();
+            playButton.show();
+        }
+    }
+
+    // Attach the toggleAudioPlayerVisibility function to the input type change event
+    $("#input_type").change(function () {
+        toggleAudioPlayerVisibility();
+    });
+
+    // Initially, call the function to check and update the visibility
+    toggleAudioPlayerVisibility();
+
+
+
+
+
+//---------------------------------------------------------------
+
+function toggleAudioElementVisibility() {
+         var audioFile = $("#fileInput")[0].files[0];
+         var audioPlayer = $("#audioPlayer");
+
+         if (audioFile) {
+            // Create a URL for the selected audio file
+            var audioUrl = URL.createObjectURL(audioFile);
+
+            // Set the audio element's src to the URL of the selected file
+            audioPlayer.attr("src", audioUrl);
+
+            // Show the audio element
+            audioPlayer.show();
+         } else {
+            // Hide the audio element if no file is selected
+            audioPlayer.hide();
+         }
+      }
+
+      // Attach the toggleAudioElementVisibility function to the file input change event
+      $("#fileInput").change(function () {
+         toggleAudioElementVisibility();
+      });
+
+      // Initially, call the function to check and update the audio element's visibility
+      toggleAudioElementVisibility();
+
+//-------------------------------------------------------------
+
+function togglePlayButtonVisibility() {
+        var audioFile = $("#fileInput")[0].files[0];
+        var playButton = $("#playButton");
+
+        if (audioFile) {
+            // Show the "Play Audio" button if a file is selected
+            playButton.show();
+        } else {
+            // Hide the "Play Audio" button if no file is selected
+            playButton.hide();
+        }
+    }
+
+    // Attach the togglePlayButtonVisibility function to the file input change event
+    $("#fileInput").change(function () {
+        togglePlayButtonVisibility();
+    });
+
+    // Initially, call the function to check and update the "Play Audio" button's visibility
+    togglePlayButtonVisibility();
+
+
+  $("#playButton").click(function () {
+        // Get the selected audio file
+        var audioFile = $("#fileInput")[0].files[0];
+
+        if (audioFile) {
+            // Create a URL for the selected audio file
+            var audioUrl = URL.createObjectURL(audioFile);
+
+            // Set the audio element's src to the URL of the selected file
+            $("#audioPlayer").attr("src", audioUrl);
+
+            // Play the audio
+            $("#audioPlayer")[0].play();
+        } else {
+            console.log("No audio file selected.");
+        }
+    });
+
+
+
+
+    $("#input_type").change(function () {
+        var selectedInputType = $("#input_type").val();
+        if (selectedInputType === "audio_file") {
+            $("#audio_file_input").show();
+        } else {
+            $("#audio_file_input").hide();
+        }
+    });
+
+    // Function to show the microphone icon
+    function showMicIcon() {
+        $("#micIcon").show();
+    }
+
+    // Function to hide the microphone icon
+    function hideMicIcon() {
+        $("#micIcon").hide();
+    }
+
+    $("form").submit(function (e) {
+        e.preventDefault();
+        var formData = new FormData(this);
+
+        // Show the microphone icon when recognition starts
+        showMicIcon();
+
+        $.ajax({
+            type: "POST",
+            url: "/recognize_audio",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (data) {
+                // Display the recognized text in the textarea
+                var textarea = document.getElementById("output");
+                textarea.value = data.text;
+
+                // Hide the microphone icon when recognition is done
+                hideMicIcon();
+            },
+            error: function (error) {
+                console.error("Error: " + error.responseText);
+
+                // Hide the microphone icon on error as well
+                hideMicIcon();
+            }
+        });
+    });
+});
+
+
+</script>
+<script src="./static/app.js"></script>
+</body>
+</html>
