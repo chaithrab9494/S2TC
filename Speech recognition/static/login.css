@@ -1,0 +1,18 @@
+/* Reset default margin and padding for all elements */
+body {
+  font-family:"Monaco", monospace;
+  line-height: 1.5;
+  font-weight:100px;
+  color: #232323;
+  position: relative;
+  height:100%;
+
+}
+
+
+.container1{
+
+margin-top:200px;
+margin-bottom:200px;
+
+}
